@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <div class="todo-wrapper">
+            <header class="header">
+                <h1><i class="bi bi-check2-square"></i> My To-Do List</h1>
+                <p>Stay organized and productive</p>
+            </header>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="todoInput" 
+                        class="todo-input" 
+                        placeholder="Add a new task..."
+                        autocomplete="off"
+                    >
+                    <select id="categorySelect" class="category-select">
+                        <option value="general">General</option>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="health">Health</option>
+                    </select>
+                    <button id="addBtn" class="add-btn">
+                        <i class="bi bi-plus-lg"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="bi bi-list"></i> All
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    <i class="bi bi-circle"></i> Active
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <i class="bi bi-check-circle"></i> Completed
+                </button>
+                <button class="filter-btn" data-filter="work">
+                    <i class="bi bi-briefcase"></i> Work
+                </button>
+                <button class="filter-btn" data-filter="personal">
+                    <i class="bi bi-person"></i> Personal
+                </button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total:</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Active:</span>
+                    <span class="stat-value" id="activeCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completed:</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+            </div>
+
+            <div class="todo-list" id="todoList">
+                <!-- Todo items will be added here -->
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <i class="bi bi-inbox"></i>
+                <p>No tasks yet. Add one to get started!</p>
+            </div>
+
+            <div class="actions">
+                <button id="clearCompletedBtn" class="clear-btn">
+                    <i class="bi bi-trash"></i> Clear Completed
+                </button>
+                <button id="clearAllBtn" class="clear-all-btn">
+                    <i class="bi bi-exclamation-circle"></i> Clear All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
